@@ -120,7 +120,7 @@ def main():
         "# Residual TD3 checkpoint comparison",
         "",
         "Waypoint scenarios use seeds 42–51 at each of three fixed current speeds. "
-        "Wayfinding and Station Keeping use seeds 42–46 at 1.2 m/s. Each seed matches the goal "
+        "For this checkpoint comparison, Wayfinding and Station Keeping use seeds 42–46 at 1.2 m/s. Each seed matches the goal "
         "scenario and horizontal current vector across all controllers. The core benchmarks use "
         "the bundled VRX targets and project scoring in Sydney Regatta.",
         "",

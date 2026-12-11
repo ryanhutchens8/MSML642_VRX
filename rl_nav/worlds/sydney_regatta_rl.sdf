@@ -357,7 +357,6 @@
       <uri>https://fuel.gazebosim.org/1.0/openrobotics/models/ground_station</uri>
     </include>
 
-    <!-- The projectile for the ball shooter -->
     <!-- Load the plugin for the wind -->
     <plugin filename="libUSVWind.so" name="vrx::USVWind">
       <wind_obj>

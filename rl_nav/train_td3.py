@@ -259,7 +259,7 @@ def main():
             tau=0.005,
             gamma=0.995,
             policy_delay=2,
-            target_policy_noise=0.25,  # Wider target smoothing for perturbation robustness
+            target_policy_noise=0.25,
             target_noise_clip=0.5,
             policy_kwargs=dict(net_arch=[128, 128]),
             tensorboard_log=os.path.join(tmp_dir, "tb_logs"),

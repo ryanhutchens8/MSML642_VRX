@@ -24,7 +24,7 @@ plt.rcParams.update({
 })
 
 
-# Load original evaluation results
+# Load the final 100-episode evaluation summaries
 results = {}
 
 for file in INPUT.rglob("*_summary.csv"):

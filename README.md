@@ -89,7 +89,7 @@ The training log is located in `models/td3_curriculum_v4/monitor.csv`.
 - Observation space: 176 dimensions
 - Action space: 3 dimensions (surge, turn, sway)
 - Waypoint evaluation seeds: 42–51
-- Wayfinding and Station Keeping evaluation seeds: 42–46
+- Wayfinding and Station Keeping evaluation seeds: 42–51
 - LiDAR collision detection: disabled
 
 Current force is calculated as:

@@ -380,7 +380,7 @@ class WamvCurrentEnv(gym.Env):
         xy = np.zeros(2, dtype=np.float32)
         self._prev_xy = xy.copy()
 
-        # 2. Sample a random waypoint ahead of the boat (+/- 60 deg of initial heading)
+        # Sample a random waypoint ahead of the boat (+/- 60 deg of initial heading)
         dist = float(self.np_random.uniform(*self.waypoint_range))
         angle = self.start_pose[3] + float(self.np_random.uniform(-math.pi / 3.0, math.pi / 3.0))
         targets = options.get("gps_targets")
@@ -397,7 +397,7 @@ class WamvCurrentEnv(gym.Env):
 
         self._update_goal_marker()
 
-        # 3. Sample and inject hidden water current (NOT included in observation)
+        # Apply the current disturbance without exposing it to the policy.
         if self.max_current_speed > 0.0:
             sampled_speed = float(self.np_random.uniform(0.0, self.max_current_speed))
             speed = self.max_current_speed if options.get("fixed_current") else sampled_speed
@@ -554,7 +554,7 @@ class WamvCurrentEnv(gym.Env):
         self._prev_action = cmd.copy()
         frame, dist, _ = self._build_frame(state, xy, self._vel_ema)
 
-        # Temporary waypoint navigation diagnostics
+        # Log waypoint progress when VRX_DEBUG_NAV is enabled.
         if os.getenv("VRX_DEBUG_NAV", "0") == "1" and self._step_count % 5 == 0:
             print(
                 f"WP {self._goal_index + 1}/{len(self._goals)} | "
