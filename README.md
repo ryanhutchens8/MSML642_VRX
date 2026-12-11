@@ -171,7 +171,7 @@ Available controllers:
 ## 4. Paired Evaluation & Validation
 
 The final model was evaluated against the PD baseline across
-80 episodes. Wayfinding and station keeping use VRX-derived
+100 episodes. Wayfinding and station keeping use VRX-derived
 targets and project-specific evaluation criteria rather than
 official VRX scoring.
 
@@ -187,12 +187,12 @@ python -u -m rl_nav.eval_td3 --task waypoint --controller paired \
 
 # Wayfinding: 1.2 m/s
 python -u -m rl_nav.eval_td3 --task wayfinding --controller paired \
-  --fixed-current --current-speed 1.2 --episodes 5 --seed 42 \
+  --fixed-current --current-speed 1.2 --episodes 10 --seed 42 \
   --model-dir "$MODEL" --output-dir "$OUT/wayfinding"
 
 # Station Keeping: 1.2 m/s
 python -u -m rl_nav.eval_td3 --task stationkeeping --controller paired \
-  --fixed-current --current-speed 1.2 --episodes 5 --seed 42 \
+  --fixed-current --current-speed 1.2 --episodes 10 --seed 42 \
   --transit-seconds 60 --hold-seconds 30 \
   --model-dir "$MODEL" --output-dir "$OUT/stationkeeping"
 ```
@@ -204,7 +204,10 @@ Station keeping success requires completing a 30-second
 hold with RMS position error no greater than 3 m and
 mean absolute heading error no greater than 30 degrees.
 
-Simulation results may vary slightly between runs despite
+The evaluation limits are 350 steps for waypoint navigation,
+1500 steps for wayfinding, and 350 steps for station keeping.
+
+Simulation results may vary between runs despite
 using the same seeds.
 
 ---
@@ -222,12 +225,12 @@ using the same seeds.
 
 ### Evaluation Performance
 
-| Task | Current (m/s) | PD success | TD3 success | PD mean steps | TD3 mean steps |
-|---|---:|---:|---:|---:|---:|
-| Waypoint | 0.0 | 40% | 70% | 250.7 | 131.9 |
-| Waypoint | 0.6 | 70% | 90% | 172.0 | 138.8 |
-| Waypoint | 1.2 | 80% | 90% | 211.3 | 121.7 |
-| Wayfinding | 1.2 | 100% | 100% | 833.2 | 685.4 |
+| Task | Current (m/s) | PD success | TD3 success | PD mean steps | TD3 mean steps | PD CTE (m) | TD3 CTE (m) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Waypoint | 0.0 | 90% | 100% | 64.4 | 38.4 | 2.14 | 2.74 |
+| Waypoint | 0.6 | 50% | 100% | 190.2 | 92.4 | 3.70 | 3.52 |
+| Waypoint | 1.2 | 100% | 100% | 46.0 | 46.8 | 4.65 | 3.87 |
+| Wayfinding | 1.2 | 50% | 80% | 939.5 | 611.6 | 37.57 | 22.76 |
 
 Mean episode lengths include unsuccessful trials.
 
@@ -235,22 +238,30 @@ Mean episode lengths include unsuccessful trials.
 
 | Metric | PD | TD3 |
 |---|---:|---:|
-| Success rate | 0% | 0% |
+| Success rate | 80% | 40% |
 | Hold completion | 100% | 100% |
-| RMS position error (m) | 4.40 | 5.26 |
-| Mean absolute heading error (deg) | 14.34 | 24.78 |
+| Hold RMS position error (m) | 2.716 | 2.835 |
+| Hold mean absolute heading error (deg) | 8.188 | 20.530 |
 
-The addition of TD3 improved waypoint navigation success
-and reduced wayfinding completion time but did not improve
-station keeping.
+### Overall Performance
 
-Overall task-averaged success increased from 54.4% to 61.1%.
+| Metric | PD | TD3 |
+|---|---:|---:|
+| Waypoint success | 80% | 100% |
+| Wayfinding success | 50% | 80% |
+| Station keeping success | 80% | 40% |
+| Task-averaged success | 70.0% | 73.3% |
+| Overall episode success | 74.0% | 84.0% |
 
-![Evaluation success](validation/report_figures/evaluation_success.png)
+The addition of TD3 improved navigation performance but
+was detrimental to station keeping. Overall task-averaged
+success increased by 3.3 percentage points.
 
-![Navigation performance](validation/report_figures/navigation_performance.png)
+![Evaluation success](validation/report_figures_extended/evaluation_success.png)
 
-![Station keeping performance](validation/report_figures/stationkeeping_performance.png)
+![Navigation performance](validation/report_figures_extended/navigation_performance.png)
+
+![Station keeping performance](validation/report_figures_extended/stationkeeping_performance.png)
 
 ---
 
@@ -267,8 +278,10 @@ Overall task-averaged success increased from 54.4% to 61.1%.
 | `rl_nav/worlds/` | Modified simulation world |
 | `models/td3_curriculum_v4/` | Final model and training log |
 | `validation/v4_final/` | Original evaluation results |
-| `validation/report_figures/` | Final report figures |
+| `validation/v4_final_100/` | Final 100-episode evaluation |
+| `validation/report_figures/` | Training and original evaluation figures |
+| `validation/report_figures_extended/` | Final evaluation figures |
+| `rl_nav/plot_evaluation_extended.py` | Final evaluation plotting script |
 
-The original Stage 3 models and results are retained for
-reference in `models/td3_stage_3/`. These models are not
-compatible with the updated V4 observation space.
+Only the final V4 checkpoint and its matching normalization
+parameters are included in this release.

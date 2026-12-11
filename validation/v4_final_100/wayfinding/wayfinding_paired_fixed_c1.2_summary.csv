@@ -1,0 +1,3 @@
+task,controller,regime_mps,episodes,success_pct,collision_pct,steps,initial_dist_m,final_dist_m,mean_cte_m,mean_position_error_m,rms_position_error_m,first_30s_rms_m,mean_heading_error_deg,arrival_sim_s,hold_completed,hold_rms_position_error_m,hold_mean_heading_error_deg,reward
+wayfinding,pd,1.2,10,50.0,0.0,939.5,12.261581523294481,35.536356988967356,37.572003391605186,,,,,,,,,-338.6933084021995
+wayfinding,td3,1.2,10,80.0,0.0,611.6,12.38166764264911,10.847694901528044,22.761175114237968,,,,,,,,,378.1772934396887

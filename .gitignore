@@ -1,3 +1,4 @@
+# Development environment
 /.idea/
 /.venv/
 /linux_venv_20261113/
@@ -5,31 +6,11 @@
 /install/
 /log/
 /src/vrx/
-/validation/
 __pycache__/
 *.py[cod]
 
-# Keep the unified release bundle and published validation data stageable.
+# Final trained model
 /models/*
-!/models/td3_stage_3/
-/models/td3_stage_3/*
-!/models/td3_stage_3/td3_wamv.zip
-!/models/td3_stage_3/vec_normalize.pkl
-!/models/td3_stage_3/RESULTS.md
-!/models/td3_stage_3/learning_curves.png
-!/models/td3_stage_3/monitor.csv
-!/models/td3_stage_3/tb_logs/
-!/models/td3_stage_3/tb_logs/**/events.out.tfevents.*
-!/models/td3_stage_3/savepoints/
-/models/td3_stage_3/savepoints/*/*
-!/models/td3_stage_3/savepoints/step_*/td3_wamv.zip
-!/models/td3_stage_3/savepoints/step_*/vec_normalize.pkl
-!/models/td3_stage_3/eval/
-/models/td3_stage_3/eval/*
-!/models/td3_stage_3/eval/*.csv
-!/models/td3_stage_3/eval/*.png
-
-# Final V4 curriculum release
 !/models/td3_curriculum_v4/
 /models/td3_curriculum_v4/*
 !/models/td3_curriculum_v4/monitor.csv
@@ -40,14 +21,16 @@ __pycache__/
 !/models/td3_curriculum_v4/savepoints/step_50000/td3_wamv.zip
 !/models/td3_curriculum_v4/savepoints/step_50000/vec_normalize.pkl
 
-# Final evaluation results and report figures
-!/validation/
+# Evaluation data and figures
 /validation/*
 !/validation/v4_final/
+!/validation/v4_final_100/
 !/validation/report_figures/
+!/validation/report_figures_extended/
 
 # Temporary files and backups
 *.bak
 *_backup.py
 /rl_nav/temp.py
+/README_stage3.md
 replay_buffer.pkl

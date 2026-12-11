@@ -154,7 +154,7 @@ def plot_paths(path, episodes, controllers, goal_radius):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--model-dir", type=Path, default=Path("models/td3_stage_3"))
+    parser.add_argument("--model-dir", type=Path, default=Path("models/td3_curriculum_v4/savepoints/step_50000"))
     parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--controller", default="td3", choices=["td3", "pd", "paired"])
     parser.add_argument("--all-savepoints", action="store_true",

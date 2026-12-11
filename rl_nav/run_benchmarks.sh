@@ -32,7 +32,7 @@ for task in wayfinding stationkeeping; do
     "$python_bin" -u -m rl_nav.eval_td3 \
         --controller paired --task "$task" \
         --current-speed 1.2 --fixed-current \
-        --seed 42 --episodes 5 \
+        --seed 42 --episodes 10 \
         --model-dir "$model_dir" \
         --output-dir "$out_dir/$task"
 done
